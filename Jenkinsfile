@@ -1,6 +1,20 @@
+
+
 pipeline {
 agent any // Runs on any available agent
 stages {
+    stage('Clone')
+    {
+        steps{
+            checkout scm
+        }
+    }
+    stage('Verify Tools'){
+        steps{
+            sh 'node -v'
+            sh 'npm -v'
+        }
+    }
 stage('Build') {
     steps {
 echo "Building the project..."
