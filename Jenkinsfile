@@ -1,36 +1,37 @@
-
-
 pipeline {
-agent any // Runs on any available agent
-stages {
-    stage('Clone')
-    {
-        steps{
-            checkout scm
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                git branch: 'main', url: 'https://github.com/mukunzi10/todos-app'
+            }
+        }
+
+        stage('Verify Tools') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building the project..."
+                sh 'ls -la'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo "Running tests..."
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo "Deploying..."
+            }
         }
     }
-    stage('Verify Tools'){
-        steps{
-            sh 'node -v'
-            sh 'npm -v'
-        }
-    }
-stage('Build') {
-    steps {
-echo "Building the project..."
-sh 'ls -la' // Linux/macOS command
-// For Windows: bat 'dir'
-}
-}
-stage('Test') {
-steps {
-echo "Running tests..."
-}
-}
-stage('Deploy') {
-    steps {
-echo "Deploying..."
-}
-}
-}
 }
